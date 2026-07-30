@@ -1,0 +1,10 @@
+analyte_1_level,analyte_2_level,purpose
+low,low,Independent mixture condition
+low,medium,Independent mixture condition
+low,high,Independent mixture condition
+medium,low,Independent mixture condition
+medium,medium,Independent mixture condition
+medium,high,Independent mixture condition
+high,low,Independent mixture condition
+high,medium,Independent mixture condition
+high,high,Independent mixture condition

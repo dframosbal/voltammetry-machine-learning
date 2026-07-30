@@ -1,26 +1,58 @@
 # Voltammetry and Machine Learning
 
-A reproducible Python project for learning how electrochemical signals can be processed and used to build predictive models.
+A reproducible learning project that combines experimental electrochemistry, chemometrics, and predictive modeling.
 
-The first notebook analyzes differential pulse voltammetry (DPV) data for ascorbic acid (AA) while dopamine (DA) remains fixed.
+The project uses open differential pulse voltammetry (DPV) data for ascorbic acid (AA) and dopamine (DA) to study individual calibration, simultaneous mixtures, sensor robustness, and real-sample transfer.
 
-## Notebook 01
+## Project objective
 
-`notebooks/01_exploratory_voltammetry_analysis.ipynb`
+The central objective is to understand how an electrochemical sensor and a predictive model can operate as one analytical platform:
 
-Workflow:
+```text
+Modified electrode
+      ↓
+Experimental voltammogram
+      ↓
+Electrochemical preprocessing and variable selection
+      ↓
+Analyte-specific or multianalyte predictive model
+      ↓
+Concentration estimate and analytical validation
+```
 
-1. Load and reshape the raw DPV file.
-2. Validate the potential grid and data quality.
-3. Visualize experimental voltammograms.
-4. Assess AA–DA peak overlap.
-5. Build an exploratory univariate calibration.
-6. Train Ridge and PLS regression models with nested LOOCV.
-7. Compare the complete signal with the 0.00–0.45 V window.
-8. Interpret Ridge coefficients by potential region.
-9. Export figures, processed data, and result tables.
+## Notebooks
 
-## Project structure
+| Notebook | Purpose | Main finding |
+|---|---|---|
+| `01_exploratory_voltammetry_analysis.ipynb` | Predict AA while DA remains fixed | Ridge and PLS improve strongly when restricted to 0.00–0.45 V. Ridge achieved an exploratory nested-LOOCV MAE of approximately 36.99 µM. |
+| `02_dopamine_concentration_prediction.ipynb` | Predict DA while AA remains fixed | A log-transformed Ridge model over 0.15–0.60 V produced the best balance across the wide concentration range, with an exploratory MAE of approximately 112.15 µM. |
+| `03_simultaneous_multianalyte_analysis.ipynb` | Evaluate simultaneous AA–DA mixtures | AA and DA always increase together, producing a rank-one target design. The common mixture level can be predicted, but the analytes cannot be independently identified. Individual models fail when transferred to this new chemical design. |
+| `04_sensor_robustness_validation.ipynb` | Evaluate selectivity, repeatability, reproducibility, and stability | Repeatability and reproducibility are strong. Stability is the largest source of variability, especially for AA. |
+| `05_real_sample_and_project_synthesis.ipynb` | Evaluate a spiked real sample and integrate the project | Blank subtraction improves conventional estimation, but buffer-trained raw-profile ML models fail under matrix shift. Matrix-matched training is required. |
+
+## Key scientific lessons
+
+### 1. Each analyte may require a different model
+
+AA and DA benefit from different potential windows and target transformations. A shared algorithm is not mandatory; the best analytical strategy can use separate analyte-specific models within the same software pipeline.
+
+### 2. More variables are not always better
+
+Removing potential regions with limited chemical information substantially improves prediction. Electrochemical knowledge should guide model input selection.
+
+### 3. Good cross-validation does not prove multianalyte separation
+
+When two target concentrations are perfectly correlated, a model can predict both labels numerically without learning to distinguish them. Independent concentration variation is required.
+
+### 4. Calibration conditions define the application domain
+
+Models trained with a fixed co-analyte concentration do not automatically generalize to simultaneous mixtures. Models trained in buffer do not automatically generalize to real samples.
+
+### 5. Experimental validation and computational validation must be connected
+
+Repeatability, electrode-to-electrode reproducibility, storage stability, interferents, measurement day, and matrix composition must be included in model design and data splitting.
+
+## Repository structure
 
 ```text
 voltammetry-machine-learning/
@@ -28,10 +60,22 @@ voltammetry-machine-learning/
 │   ├── raw/
 │   ├── processed/
 │   └── README.md
+├── docs/
+│   └── POSTDOCTORAL_LESSONS.md
 ├── figures/
+│   ├── notebook_03/
+│   ├── notebook_04/
+│   └── notebook_05/
 ├── notebooks/
-│   └── 01_exploratory_voltammetry_analysis.ipynb
+│   ├── 01_exploratory_voltammetry_analysis.ipynb
+│   ├── 02_dopamine_concentration_prediction.ipynb
+│   ├── 03_simultaneous_multianalyte_analysis.ipynb
+│   ├── 04_sensor_robustness_validation.ipynb
+│   └── 05_real_sample_and_project_synthesis.ipynb
 ├── results/
+│   ├── notebook_03/
+│   ├── notebook_04/
+│   └── notebook_05/
 ├── .gitignore
 ├── CITATION.cff
 ├── LICENSE
@@ -41,38 +85,46 @@ voltammetry-machine-learning/
 
 ## Dataset
 
-The raw file is not redistributed in this repository. Download the following file from Dryad and place it in `data/raw/`:
+The raw data are not redistributed in this repository.
+
+Download the complete Dryad dataset:
+
+> Ngac, Long Phi; Tran, Hoang Vinh; Nguyen, Tuan Khac; Tran, Luyen Thi (2026). Data from: *Synergistic effect of α-Fe2O3/CuO heterojunction nanocomposite for enhanced electrochemical simultaneous detection of dopamine and ascorbic acid*. Dryad. DOI: `10.5061/dryad.fxpnvx17k`
+
+Place the ZIP file inside:
 
 ```text
-Data_Figure_6A_DPV_individual_concentration_AA_vs_potential.csv
+data/raw/
 ```
 
-Dataset citation:
+Expected filename:
 
-> Ngac, Long Phi; Tran, Hoang Vinh; Nguyen, Tuan Khac; Tran, Luyen Thi (2026). Data from: *Synergistic effect of α-Fe2O3/CuO heterojunction nanocomposite for enhanced electrochemical simultaneous detection of dopamine and ascorbic acid*. Dryad. https://doi.org/10.5061/dryad.fxpnvx17k
+```text
+doi_10_5061_dryad_fxpnvx17k__v20260701.zip
+```
 
-## Run in Google Colab
+When a notebook is opened in Google Colab and the ZIP is not found, it requests a manual upload.
 
-1. Open the notebook from the `notebooks/` folder.
-2. Run the cells in order.
-3. Upload the Figure 6A CSV file when requested.
-4. Commit the notebook and generated outputs after reviewing them.
-
-## Local installation
+## Installation
 
 ```bash
 python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Limitations
+## Methodological limitations
 
-The dataset contains one voltammogram per concentration level. The reported metrics are exploratory and are not a complete analytical validation.
+- Most concentration levels contain only one voltammogram.
+- The simultaneous concentration dataset does not independently vary AA and DA.
+- The real-sample dataset contains only one blank and one spiked measurement.
+- Reported model metrics are exploratory and are not a substitute for full analytical validation.
 
-## Planned extension
+A deployable system requires independent replicates, multiple electrodes, multiple days, matrix-matched samples, and an external test set.
 
-`02_dopamine_concentration_prediction.ipynb`
+## Relevance to future research
+
+The project provides a methodological prototype for a machine-learning-assisted electroanalytical platform. The same logic can be transferred to a modified SPCE sensor for pharmaceutical contaminants, while replacing AA and DA with the target analytes and designing the experimental matrix correctly from the beginning.
 
 ## License
 
-The project code is released under the MIT License. The dataset remains subject to the terms specified by Dryad.
+The code is released under the MIT License. The source dataset remains subject to the terms specified by Dryad.

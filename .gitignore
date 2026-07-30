@@ -1,14 +1,21 @@
+# Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# Jupyter
 .ipynb_checkpoints/
+
+# OS
 .DS_Store
 Thumbs.db
 
-# Keep the original dataset outside version control.
-data/raw/*.csv
-data/processed/*.csv
-
+# Dataset and temporary extraction cache
+data/raw/*
 !data/raw/.gitkeep
+.cache/
+
+# Locally generated processed data not selected for publication
+data/processed/*.csv
 !data/processed/.gitkeep

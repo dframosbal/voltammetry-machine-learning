@@ -1,0 +1,5 @@
+analyte,calibration_source,known_concentration_uM,estimated_concentration_uM,recovery_percent
+AA,Individual AA series,7000,7090.869565217392,101.29813664596274
+AA,Simultaneous AA–DA series,7000,7125.799573560768,101.79713676515382
+DA,Individual DA series,2000,2500.4651162790688,125.02325581395344
+DA,Simultaneous AA–DA series,2000,1702.5742574257422,85.1287128712871

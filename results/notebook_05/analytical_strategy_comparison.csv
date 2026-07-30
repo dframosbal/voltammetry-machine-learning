@@ -1,0 +1,4 @@
+strategy,strength,limitation
+Blank-subtracted peak calibration,Removes the measured matrix background and is easy to interpret,Requires a matched blank and remains sensitive to overlapping peaks
+Raw-profile Ridge model,Uses the complete voltammetric shape,Failed under matrix shift because the training data were buffer-only
+Matrix-matched multivariate model,"Can combine blank correction, shape information, and complex mixtures",Requires a larger experimental design with independent mixtures and replicates
