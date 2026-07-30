@@ -1,0 +1,18 @@
+voltammetry-machine-learning/
+├── data/
+│   ├── README.md
+│   ├── raw/
+│   │   └── .gitkeep
+│   └── processed/
+│       └── .gitkeep
+├── figures/
+│   └── README.md
+├── notebooks/
+│   └── 01_exploratory_voltammetry_analysis.ipynb
+├── results/
+│   └── README.md
+├── .gitignore
+├── CITATION.cff
+├── LICENSE
+├── README.md
+└── requirements.txt

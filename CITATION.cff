@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite both the repository and the original Dryad dataset."
+title: "Concentration Prediction Using Voltammetry and Machine Learning"
+type: software
+authors:
+  - family-names: "Ramos Balbontín"
+    given-names: "Danilo"
+year: 2026
+license: MIT
+references:
+  - type: dataset
+    title: "Data from: Synergistic effect of α-Fe2O3/CuO heterojunction nanocomposite for enhanced electrochemical simultaneous detection of dopamine and ascorbic acid"
+    authors:
+      - family-names: "Ngac"
+        given-names: "Long Phi"
+      - family-names: "Tran"
+        given-names: "Hoang Vinh"
+      - family-names: "Nguyen"
+        given-names: "Tuan Khac"
+      - family-names: "Tran"
+        given-names: "Luyen Thi"
+    year: 2026
+    doi: "10.5061/dryad.fxpnvx17k"
